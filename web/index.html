@@ -67,7 +67,7 @@
 
             <br>
 
-            <img src="image/image.png" alt="Dinosaure" width="500" height="500"/>
+            <img src="image/image.png" alt="Dinosaure" width="500" height="500" />
 
 
         </div>
@@ -110,6 +110,8 @@
 
 
         <div id="contenu">
+
+       
             <div id='map'></div>
 
             <script type="module">
@@ -122,7 +124,7 @@
                     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
                 }).addTo(map);
 
-                const marker = new Marker([48.850258, 2.359314]).addTo(map)
+                const marker = new Marker([51.496668, -0.059223]).addTo(map)
                     .bindPopup('<b>Hello world!</b><br />I am a popup.').openPopup();
                 function onMapClick(e) {
                     popup
@@ -131,7 +133,11 @@
                         .openOn(map);
                 }
 
+
+
                 map.on('click', onMapClick);
+
+
             </script>
 
 

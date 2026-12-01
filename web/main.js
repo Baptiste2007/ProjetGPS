@@ -7,9 +7,24 @@ const signupForm = document.getElementById('signupForm');
 const logoutButton = document.getElementById('logoutButton');
 const deleteAccountButton = document.getElementById('deleteAccountButton');
 const testinput = document.getElementById('testinput');
+const Coordonnée = document.getElementById('Coordonnée');
 
+/*-----------------------------------------Récupérer les coordonnées de la base-----------------------------*/
 
+fetch('/coordonnee')
+  .then(reponse => reponse.json())
+  .then(donnees => {
+    console.log(donnees)
+    const liste = document.getElementById('liste');
+    donnees.forEach(p => {
+      const li = document.createElement('li');
+      li.textContent = p.Coordonnée;
+      liste.appendChild(li);
+    });
+  })
+  .catch(err => console.error(err));
 
+/*------------------------------------------------------------------------------------------------------------*/
 async function api(url, options = {}) {
     const response = await fetch(url, {
         ...options,

@@ -146,6 +146,24 @@ app.post('/inscription', async (req, res) => {
   }
 });
 
+/*-----------------------------------------Récupérer les coordonnées de la base-----------------------------*/
+
+
+app.get('/coordonnee', (req, res) => {
+  connection.query('SELECT * FROM coordonnee', (err, results) => {
+    if (err) {
+      console.error('Erreur lors de la récupération des coordonnees :', err);
+      res.status(500).json({ message: 'Erreur serveur' });
+      return;
+    } 
+    res.json(results);
+  });
+});
+
+
+/*------------------------------------------------------------------------------------------------------------*/
+
+
 // Connecter un utilisateur
 app.post('/connexion', (req, res) => {
   const login = req.body.login;
@@ -378,15 +396,3 @@ connection.connect((erreur) => {
   });
 });
 
-const { SerialPort } = require('serialport');
-
-const serial = new SerialPort({
-  path: "COM10",
-  baudRate: 9600
-});
-
-serial.on('open', () => {
-  serial.on('data', (data) => {
-    console.log(data);
-  })
-})
